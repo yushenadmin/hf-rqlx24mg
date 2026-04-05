@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLearn — Online Education Platform</title>
+  <meta name="description" content="NovaLearn online education platform homepage with featured courses and instructor profiles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{
+      --bg:#0f1021;
+      --bg-soft:#171833;
+      --card:#1e2044;
+      --card-2:#242756;
+      --text:#f5f7ff;
+      --muted:#b9c0f0;
+      --primary:#7c4dff;
+      --secondary:#ff4da6;
+      --accent:#33d1ff;
+      --gold:#ffd166;
+      --border:rgba(255,255,255,.12);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:22px;
+      --radius-sm:14px;
+      --container:1200px;
+      --gradient:linear-gradient(135deg,var(--primary),var(--secondary));
+      --gradient-soft:linear-gradient(135deg,rgba(124,77,255,.18),rgba(255,77,166,.18));
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,77,255,.22), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(51,209,255,.18), transparent 26%),
+        radial-gradient(circle at 80% 80%, rgba(255,77,166,.16), transparent 24%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+
+    .container{
+      width:min(var(--container), calc(100% - 2rem));
+      margin-inline:auto;
+    }
+
+    .section{
+      padding:88px 0;
+      position:relative;
+    }
+
+    .section-title{
+      font-size:clamp(1.8rem, 2vw + 1rem, 3rem);
+      line-height:1.1;
+      margin-bottom:14px;
+      letter-spacing:-0.03em;
+    }
+
+    .section-subtitle{
+      color:var(--muted);
+      max-width:700px;
+      margin-bottom:42px;
+      font-size:1.02rem;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.55rem;
+      padding:.55rem .95rem;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      border-radius:999px;
+      color:#e9ddff;
+      font-size:.92rem;
+      backdrop-filter:blur(10px);
+      margin-bottom:20px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.7rem;
+      padding:.95rem 1.35rem;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      transition:.3s ease;
+      white-space:nowrap;
+    }
+
+    .btn-primary{
+      background:var(--gradient);
+      color:white;
+      box-shadow:0 12px 30px rgba(124,77,255,.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px) scale(1.01);
+      box-shadow:0 18px 34px rgba(124,77,255,.42);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.12);
+      transform:translateY(-2px);
+    }
+
+    .glow{
+      position:absolute;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:.22;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .glow.one{background:#7c4dff;top:60px;left:-120px}
+    .glow.two{background:#ff4da6;right:-90px;top:220px}
+    .glow.three{background:#33d1ff;left:20%;bottom:-50px}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(15,16,33,.72);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:78px;
+      gap:1rem;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+      font-weight:800;
+      letter-spacing:-0.03em;
+      font-size:1.25rem;
+    }
+
+    .logo-mark{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:var(--gradient);
+      box-shadow:0 12px 26px rgba(124,77,255,.35);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:1.2rem;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      font-weight:600;
+      padding:.5rem .8rem;
+      border-radius:999px;
+      transition:.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:var(--text);
+      background:rgba(255,255,255,.08);
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+    }
+
+    .menu-toggle{
+      display:none;
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+    }
+
+    .hero{
+      padding:70px 0 48px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .95fr;
+      gap:2rem;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero h1{
+      font-size:clamp(2.6rem, 6vw, 5rem);
+      line-height:.98;
+      letter-spacing:-0.05em;
+      margin-bottom:18px;
+    }
+
+    .hero p{
+      font-size:1.08rem;
+      color:var(--muted);
+      max-width:640px;
+      margin-bottom:28px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      margin-bottom:28px;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1rem;
+      max-width:620px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      padding:1rem 1.1rem;
+      border-radius:18px;
+      backdrop-filter:blur(10px);
+    }
+
+    .stat h3{
+      font-size:1.5rem;
+      margin-bottom:4px;
+    }
+
+    .stat p{
+      margin:0;
+      font-size:.92rem;
+    }
+
+    .hero-visual{
+      position:relative;
+    }
+
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-card img{
+      width:100%;
+      height:560px;
+      object-fit:cover;
+    }
+
+    .floating{
+      position:absolute;
+      background:rgba(18,19,43,.9);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;
+      padding:1rem 1rem;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      animation:float 4.8s ease-in-out infinite;
+    }
+
+    .floating small{
+      color:var(--muted);
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .floating strong{
+      font-size:1rem;
+    }
+
+    .floating.course{
+      top:26px;
+      left:-30px;
+      min-width:220px;
+    }
+
+    .floating.rating{
+      bottom:34px;
+      right:-24px;
+      min-width:200px;
+      animation-delay:-1.2s;
+    }
+
+    .floating i{
+      color:var(--gold);
+      margin-right:.25rem;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1.2rem;
+    }
+
+    .feature-card{
+      background:var(--gradient-soft);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:1.4rem;
+      transition:.3s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .feature-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -20% -40% auto;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+      filter:blur(10px);
+    }
+
+    .feature-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow);
+    }
+
+    .feature-icon{
+      width:54px;
+      height:54px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:var(--gradient);
+      margin-bottom:18px;
+      font-size:1.2rem;
+    }
+
+    .feature-card h3{
+      margin-bottom:10px;
+      font-size:1.08rem;
+    }
+
+    .feature-card p{
+      color:var(--muted);
+      font-size:.96rem;
+    }
+
+    .courses-header{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      align-items:end;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+    }
+
+    .course-filters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.7rem;
+    }
+
+    .filter-btn{
+      padding:.7rem 1rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      cursor:pointer;
+      font-weight:700;
+      transition:.25s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover{
+      background:var(--gradient);
+      color:white;
+      border-color:transparent;
+    }
+
+    .courses-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.4rem;
+    }
+
+    .course-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:26px;
+      overflow:hidden;
+      transition:.3s ease;
+      box-shadow:0 10px 25px rgba(0,0,0,.18);
+    }
+
+    .course-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--shadow);
+    }
+
+    .course-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .course-body{
+      padding:1.2rem;
+    }
+
+    .course-meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      margin-bottom:.8rem;
+      font-size:.9rem;
+      color:var(--muted);
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding:.42rem .72rem;
+      border-radius:999px;
+      background:rgba(124,77,255,.18);
+      color:#e8ddff;
+      border:1px solid rgba(124,77,255,.22);
+      font-size:.8rem;
+      font-weight:700;
+    }
+
+    .course-card h3{
+      font-size:1.2rem;
+      line-height:1.25;
+      margin-bottom:.7rem;
+    }
+
+    .course-card p{
+      color:var(--muted);
+      font-size:.96rem;
+      margin-bottom:1rem;
+    }
+
+    .course-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .rating{
+      color:var(--gold);
+      font-size:.92rem;
+    }
+
+    .price{
+      font-weight:800;
+      font-size:1.08rem;
+    }
+
+    .instructors-wrap{
+      display:grid;
+      grid-template-columns:1fr 1.1fr;
+      gap:1.6rem;
+      align-items:start;
+    }
+
+    .instructor-highlight{
+      background:linear-gradient(135deg, rgba(124,77,255,.2), rgba(51,209,255,.12));
+      border:1px solid var(--border);
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .instructor-highlight img{
+      width:100%;
+      height:100%;
+      min-height:520px;
+      object-fit:cover;
+    }
+
+    .instructor-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:1rem;
+    }
+
+    .instructor-card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:24px;
+      padding:1rem;
+      transition:.3s ease;
+    }
+
+    .instructor-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow);
+    }
+
+    .instructor-card .avatar{
+      width:76px;
+      height:76px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:1rem;
+      border:2px solid rgba(255,255,255,.12);
+    }
+
+    .instructor-card h3{
+      margin-bottom:.25rem;
+      font-size:1.08rem;
+    }
+
+    .role{
+      color:#d3c7ff;
+      font-size:.92rem;
+      margin-bottom:.7rem;
+    }
+
+    .instructor-card p{
+      color:var(--muted);
+      font-size:.94rem;
+      margin-bottom:.9rem;
+    }
+
+    .socials{
+      display:flex;
+      gap:.7rem;
+    }
+
+    .socials a{
+      width:38px;
+      height:38px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      background:rgba(255,255,255,.07);
+      color:var(--text);
+      transition:.25s ease;
+    }
+
+    .socials a:hover{
+      background:var(--gradient);
+      transform:translateY(-2px);
+    }
+
+    .testimonials-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.2rem;
+    }
+
+    .testimonial{
+      padding:1.4rem;
+      border-radius:24px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:0 8px 24px rgba(0,0,0,.16);
+    }
+
+    .testimonial .stars{
+      color:var(--gold);
+      margin-bottom:.8rem;
+    }
+
+    .testimonial p{
+      color:var(--muted);
+      margin-bottom:1rem;
+    }
+
+    .student{
+      display:flex;
+      align-items:center;
+      gap:.9rem;
+    }
+
+    .student img{
+      width:54px;
+      height:54px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .student strong{
+      display:block;
+    }
+
+    .student span{
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .cta{
+      padding:0 0 88px;
+    }
+
+    .cta-box{
+      border-radius:32px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(51,209,255,.22), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(255,77,166,.22), transparent 24%),
+        linear-gradient(135deg, rgba(124,77,255,.24), rgba(255,77,166,.18));
+      border:1px solid rgba(255,255,255,.12);
+      padding:2rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1.5rem;
+      flex-wrap:wrap;
+      box-shadow:var(--shadow);
+    }
+
+    .cta-box h2{
+      font-size:clamp(1.8rem, 3vw, 3rem);
+      line-height:1.08;
+      margin-bottom:.7rem;
+      letter-spacing:-0.03em;
+    }
+
+    .cta-box p{
+      color:var(--muted);
+      max-width:680px;
+    }
+
+    footer{
+      border-top:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.02);
+    }
+
+    .footer-grid{
+      padding:28px 0;
+      display:grid;
+      grid-template-columns:1.3fr .8fr .8fr .9fr;
+      gap:1.4rem;
+      align-items:start;
+    }
+
+    .footer-brand p,
+    .footer-links a,
+    .footer-news p{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .footer-col h4{
+      margin-bottom:.8rem;
+      font-size:1rem;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-direction:column;
+      gap:.55rem;
+    }
+
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.06);
+      padding:18px 0 28px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      flex-wrap:wrap;
+      font-size:.92rem;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media (max-width: 1080px){
+      .hero-grid,
+      .instructors-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .features-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .courses-grid,
+      .testimonials-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .hero-card img{
+        height:460px;
+      }
+
+      .instructor-highlight img{
+        min-height:420px;
+      }
+
+      .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width: 780px){
+      .menu-toggle{display:grid;place-items:center}
+      .nav-links{
+        position:absolute;
+        top:78px;
+        left:1rem;
+        right:1rem;
+        background:rgba(23,24,51,.96);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        padding:1rem;
+        flex-direction:column;
+        align-items:flex-start;
+        display:none;
+        box-shadow:var(--shadow);
+      }
+
+      .nav-links.open{display:flex}
+      .nav-actions .btn{display:none}
+
+      .hero{
+        padding-top:42px;
+      }
+
+      .hero-stats{
+        grid-template-columns:1fr;
+      }
+
+      .features-grid,
+      .courses-grid,
+      .instructor-grid,
+      .testimonials-grid,
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .floating.course{
+        left:10px;
+        top:10px;
+      }
+
+      .floating.rating{
+        right:10px;
+        bottom:10px;
+      }
+
+      .hero-card img{
+        height:380px;
+      }
+
+      .section{
+        padding:72px 0;
+      }
+
+      .cta-box{
+        padding:1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">
+        <span class="logo-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>NovaLearn</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Why Us</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#instructors" class="nav-link">Instructors</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#courses" class="btn btn-secondary">Browse Classes</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="glow one"></div>
+      <div class="glow two"></div>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="badge">
+            <i class="fa-solid fa-bolt"></i>
+            Learn faster with expert-led, project-based education
+          </div>
+          <h1>Master future-ready skills from anywhere.</h1>
+          <p>
+            Join a modern learning platform built for curious minds, ambitious creators, and professionals who want practical skills in design, coding, business, and AI.
+          </p>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-primary">
+              <i class="fa-solid fa-play"></i>
+              Start Learning
+            </a>
+            <a href="#instructors" class="btn btn-secondary">
+              <i class="fa-solid fa-user-group"></i>
+              Meet the Mentors
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <h3>25K+</h3>
+              <p>Active learners across global time zones</p>
+            </div>
+            <div class="stat">
+              <h3>180+</h3>
+              <p>Structured courses with practical projects</p>
+            </div>
+            <div class="stat">
+              <h3>4.9/5</h3>
+              <p>Average course rating from our community</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Online learning session" />
+          </div>
+          <div class="floating course">
+            <small>Live Session Today</small>
+            <strong>UI Design Systems Bootcamp</strong>
+            <div style="color: var(--muted); font-size: .9rem; margin-top: .35rem;">Starts in 18 minutes</div>
+          </div>
+          <div class="floating rating">
+            <small>Student Satisfaction</small>
+            <strong><i class="fa-solid fa-star"></i> 4.9 Average Rating</strong>
+            <div style="color: var(--muted); font-size: .9rem; margin-top: .35rem;">From 12,400+ reviews</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="badge reveal">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          Why learners choose NovaLearn
+        </div>
+        <h2 class="section-title reveal">A smarter way to learn online</h2>
+        <p class="section-subtitle reveal">
+          Designed to keep students engaged with immersive lessons, clear learning paths, flexible scheduling, and direct access to industry professionals.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Structured Learning Paths</h3>
+            <p>Progress from fundamentals to advanced topics with guided roadmaps built around real-world outcomes.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-video"></i></div>
+            <h3>Live + On-Demand Classes</h3>
+            <p>Learn at your own pace or join interactive live workshops with direct Q&A and community support.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3>Hands-On Projects</h3>
+            <p>Build portfolios with projects that simulate professional workflows in product, tech, and strategy.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-certificate"></i></div>
+            <h3>Career-Ready Certificates</h3>
+            <p>Earn completion certificates that showcase your new skills and support your next career move.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="glow three"></div>
+      <div class="container">
+        <div class="courses-header reveal">
+          <div>
+            <div class="badge">
+              <i class="fa-solid fa-book-open"></i>
+              Popular programs
+            </div>
+            <h2 class="section-title">Featured courses for modern learners</h2>
+            <p class="section-subtitle" style="margin-bottom:0;">
+              Explore standout classes across design, development, business, and AI. Each course combines expert instruction with practical assignments.
+            </p>
+          </div>
+          <div class="course-filters" id="courseFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+            <button class="filter-btn" data-filter="development">Development</button>
+            <button class="filter-btn" data-filter="business">Business</button>
+          </div>
+        </div>
+
+        <div class="courses-grid">
+          <article class="course-card reveal" data-category="design">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Design course" />
+            <div class="course-body">
+              <div class="course-meta">
+                <span class="tag">Design</span>
+                <span><i class="fa-regular fa-clock"></i> 8 Weeks</span>
+              </div>
+              <h3>UI/UX Design Foundations</h3>
+              <p>Learn interface design, user research, wireframes, and polished prototypes for digital products.</p>
+              <div class="course-footer">
+                <span class="rating"><i class="fa-solid fa-star"></i> 4.8 • 3.2k students</span>
+                <span class="price">$49</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card reveal" data-category="development">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80" alt="Development course" />
+            <div class="course-body">
+              <div class="course-meta">
+                <span class="tag">Development</span>
+                <span><i class="fa-regular fa-clock"></i> 10 Weeks</span>
+              </div>
+              <h3>Full-Stack Web Development</h3>
+              <p>Build responsive applications with HTML, CSS, JavaScript, APIs, and modern frontend workflows.</p>
+              <div class="course-footer">
+                <span class="rating"><i class="fa-solid fa-star"></i> 4.9 • 5.7k students</span>
+                <span class="price">$69</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card reveal" data-category="business">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Business course" />
+            <div class="course-body">
+              <div class="course-meta">
+                <span class="tag">Business</span>
+                <span><i class="fa-regular fa-clock"></i> 6 Weeks</span>
+              </div>
+              <h3>Digital Marketing Strategy</h3>
+              <p>Master content funnels, paid campaigns, analytics, and growth frameworks that drive measurable results.</p>
+              <div class="course-footer">
+                <span class="rating"><i class="fa-solid fa-star"></i> 4.7 • 2.4k students</span>
+                <span class="price">$45</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card reveal" data-category="design">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Product design course" />
+            <div class="course-body">
+              <div class="course-meta">
+                <span class="tag">Design</span>
+                <span><i class="fa-regular fa-clock"></i> 7 Weeks</span>
+              </div>
+              <h3>Product Design Systems</h3>
+              <p>Create scalable component libraries, design tokens, and cohesive user experiences across products.</p>
+              <div class="course-footer">
+                <span class="rating"><i class="fa-solid fa-star"></i> 4.9 • 1.8k students</span>
+                <span class="price">$58</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card reveal" data-category="development">
+            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1200&q=80" alt="JavaScript course" />
+            <div class="course-body">
+              <div class="course-meta">
+                <span class="tag">Development</span>
+                <span><i class="fa-regular fa-clock"></i> 5 Weeks</span>
+              </div>
+              <h3>Advanced JavaScript Patterns</h3>
+              <p>Dive deeper into async flows, modular architecture, performance tuning, and maintainable code design.</p>
+              <div class="course-footer">
+                <span class="rating"><i class="fa-solid fa-star"></i> 4.8 • 4.1k students</span>
+                <span class="price">$52</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card reveal" data-category="business">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" alt="Leadership course" />
+            <div class="course-body">
+              <div class="course-meta">
+                <span class="tag">Business</span>
+                <span><i class="fa-regular fa-clock"></i> 4 Weeks</span>
+              </div>
+              <h3>Leadership for Creative Teams</h3>
+              <p>Build communication, feedback, prioritization, and team alignment skills for high-growth environments.</p>
+              <div class="course-footer">
+                <span class="rating"><i class="fa-solid fa-star"></i> 4.6 • 1.3k students</span>
+                <span class="price">$39</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="instructors">
+      <div class="container">
+        <div class="badge reveal">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          Learn from professionals
+        </div>
+        <h2 class="section-title reveal">Meet the instructors shaping your journey</h2>
+        <p class="section-subtitle reveal">
+          Our mentors bring years of industry experience from startups, global brands, and fast-moving product teams. Their lessons focus on execution, not just theory.
+        </p>
+
+        <div class="instructors-wrap">
+          <div class="instructor-highlight reveal">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80" alt="Lead instructor presenting" />
+          </div>
+
+          <div class="instructor-grid">
+            <article class="instructor-card reveal">
+              <div class="avatar">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Instructor Ethan Cole" />
+              </div>
+              <h3>Ethan Cole</h3>
+              <div class="role">Senior Frontend Engineer</div>
+              <p>Teaches modern JavaScript, UI architecture, accessibility, and responsive web interfaces.</p>
+              <div class="socials">
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-solid fa-globe"></i></a>
+              </div>
+            </article>
+
+            <article class="instructor-card reveal">
+              <div class="avatar">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Instructor Maya Brooks" />
+              </div>
+              <h3>Maya Brooks</h3>
+              <div class="role">Product Design Director</div>
+              <p>Guides students through UX research, visual systems, prototyping, and design leadership.</p>
+              <div class="socials">
+                <a href="#"><i class="fa-brands fa-dribbble"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-solid fa-globe"></i></a>
+              </div>
+            </article>
+
+            <article class="instructor-card reveal">
+              <div class="avatar">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Instructor Daniel Reed" />
+              </div>
+              <h3>Daniel Reed</h3>
+              <div class="role">Growth Marketing Lead</div>
+              <p>Specializes in growth loops, paid acquisition, content strategy, and performance analytics.</p>
+              <div class="socials">
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-solid fa-globe"></i></a>
+              </div>
+            </article>
+
+            <article class="instructor-card reveal">
+              <div class="avatar">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Instructor Sophia Lane" />
+              </div>
+              <h3>Sophia Lane</h3>
+              <div class="role">AI Product Strategist</div>
+              <p>Helps learners connect AI tools, workflows, and product thinking to solve practical business problems.</p>
+              <div class="socials">
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-solid fa-globe"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="badge reveal">
+          <i class="fa-solid fa-heart"></i>
+          Student success stories
+        </div>
+        <h2 class="section-title reveal">What learners say about NovaLearn</h2>
+        <p class="section-subtitle reveal">
+          Thousands of students trust NovaLearn to level up their skills, switch careers, and launch stronger portfolios.
+        </p>
+
+        <div class="testimonials-grid">
+          <article class="testimonial reveal">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p>"The lessons felt practical from day one. I completed the frontend track and landed freelance clients within two months."</p>
+            <div class="student">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80" alt="Student Olivia" />
+              <div>
+                <strong>Olivia Chen</strong>
+                <span>Frontend Student</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p>"I loved the balance of theory and execution. The design mentors gave feedback that truly improved my product case studies."</p>
+            <div class="student">
+              <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=300&q=80" alt="Student Marcus" />
+              <div>
+                <strong>Marcus Hill</strong>
+                <span>Product Designer</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p>"The marketing course gave me a clear framework for campaign planning, reporting, and testing. Highly actionable content."</p>
+            <div class="student">
+              <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=300&q=80" alt="Student Aisha" />
+              <div>
+                <strong>Aisha Bennett</strong>
+                <span>Growth Specialist</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <h2>Start learning today and build skills that move your future.</h2>
+            <p>Access curated programs, instructor guidance, and flexible lessons designed for ambitious learners everywhere.</p>
+          </div>
+          <a href="#courses" class="btn btn-primary">
+            <i class="fa-solid fa-arrow-right"></i>
+            Explore Courses
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo" style="margin-bottom: .9rem; display:inline-flex;">
+          <span class="logo-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span>NovaLearn</span>
+        </a>
+        <p>An online education platform for modern learners pursuing design, code, business, and beyond.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <div class="footer-links">
+          <a href="#features">Why Us</a>
+          <a href="#courses">Courses</a>
+          <a href="#instructors">Instructors</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <div class="footer-links">
+          <a href="#">Learning Paths</a>
+          <a href="#">Certificates</a>
+          <a href="#">Student Support</a>
+          <a href="#">Community</a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-news">
+        <h4>Connect</h4>
+        <p>Follow us for course updates, live sessions, and new learning releases.</p>
+        <div class="socials" style="margin-top: .9rem;">
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2025 NovaLearn. All rights reserved.</span>
+      <span>Learn boldly. Build confidently.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const links = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const courseCards = document.querySelectorAll('.course-card');
+    const revealItems = document.querySelectorAll('.reveal');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuToggle.innerHTML = navLinks.classList.contains('open')
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    function setActiveNav() {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 110;
+        const sectionHeight = section.offsetHeight;
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      links.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    function revealOnScroll() {
+      const trigger = window.innerHeight * 0.88;
+      revealItems.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+        if (top < trigger) {
+          item.classList.add('visible');
+        }
+      });
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+
+        courseCards.forEach(card => {
+          const category = card.dataset.category;
+          const show = filter === 'all' || category === filter;
+          card.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      setActiveNav();
+      revealOnScroll();
+    });
+
+    window.addEventListener('load', () => {
+      setActiveNav();
+      revealOnScroll();
+    });
+  </script>
+</body>
+</html>
